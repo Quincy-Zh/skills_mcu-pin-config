@@ -1,0 +1,596 @@
+{
+  "LQFP48": {
+    "pin_map": {
+      "1": "VBAT",
+      "2": "PC13",
+      "3": "PC14-OSC32_IN",
+      "4": "PC15-OSC32_OUT",
+      "5": "OSC_IN",
+      "6": "OSC_OUT",
+      "7": "NRST",
+      "8": "VSSA",
+      "9": "VDDA",
+      "10": "PA0-WKUP",
+      "11": "PA1",
+      "12": "PA2",
+      "13": "PA3",
+      "14": "PA4",
+      "15": "PA5",
+      "16": "PA6",
+      "17": "PA7",
+      "18": "PB0",
+      "19": "PB1",
+      "20": "PB2-BOOT1",
+      "21": "PB10",
+      "22": "PB11",
+      "23": "VSS",
+      "24": "VDD",
+      "25": "PB12",
+      "26": "PB13",
+      "27": "PB14",
+      "28": "PB15",
+      "29": "PA8",
+      "30": "PA9",
+      "31": "PA10",
+      "32": "PA11",
+      "33": "PA12",
+      "34": "PA13",
+      "35": "VSS",
+      "36": "VDD",
+      "37": "PA14",
+      "38": "PA15",
+      "39": "PB3",
+      "40": "PB4",
+      "41": "PB5",
+      "42": "PB6",
+      "43": "PB7",
+      "44": "BOOT0",
+      "45": "PB8",
+      "46": "PB9",
+      "47": "VSS",
+      "48": "VDD"
+    },
+    "peripheral_table": {
+      "TAMPER-RTC": {
+        "pad-number": [
+          "2"
+        ]
+      },
+      "OSC32_IN": {
+        "actual": "OSC32_IN",
+        "pad-number": [
+          "3"
+        ]
+      },
+      "OSC32_OUT": {
+        "actual": "OSC32_OUT",
+        "pad-number": [
+          "4"
+        ]
+      },
+      "WKUP": {
+        "actual": "WKUP",
+        "pad-number": [
+          "10"
+        ]
+      },
+      "USART2_CTS": {
+        "actual": "USART2_CTS",
+        "pad-number": [
+          "10"
+        ]
+      },
+      "ADC12_IN0": {
+        "actual": "ADC12_IN0",
+        "pad-number": [
+          "10"
+        ]
+      },
+      "TMR2_CH1_ETR": {
+        "actual": "TMR2_CH1_ETR",
+        "pad-number": [
+          "10",
+          "38"
+        ]
+      },
+      "USART2_RTS": {
+        "actual": "USART2_RTS",
+        "pad-number": [
+          "11"
+        ]
+      },
+      "ADC12_IN1": {
+        "actual": "ADC12_IN1",
+        "pad-number": [
+          "11"
+        ]
+      },
+      "TMR2_CH2": {
+        "actual": "TMR2_CH2",
+        "pad-number": [
+          "11",
+          "39"
+        ]
+      },
+      "USART2_TX": {
+        "actual": "USART2_TX",
+        "pad-number": [
+          "12"
+        ]
+      },
+      "ADC12_IN2": {
+        "actual": "ADC12_IN2",
+        "pad-number": [
+          "12"
+        ]
+      },
+      "TMR2_CH3": {
+        "actual": "TMR2_CH3",
+        "pad-number": [
+          "12",
+          "21"
+        ]
+      },
+      "USART2_RX": {
+        "actual": "USART2_RX",
+        "pad-number": [
+          "13"
+        ]
+      },
+      "ADC12_IN3": {
+        "actual": "ADC12_IN3",
+        "pad-number": [
+          "13"
+        ]
+      },
+      "TMR2_CH4": {
+        "actual": "TMR2_CH4",
+        "pad-number": [
+          "13",
+          "22"
+        ]
+      },
+      "SPI1_CS": {
+        "actual": "SPI1_NSS",
+        "pad-number": [
+          "14",
+          "38"
+        ]
+      },
+      "USART2_CK": {
+        "actual": "USART2_CK",
+        "pad-number": [
+          "14"
+        ]
+      },
+      "ADC12_IN4": {
+        "actual": "ADC12_IN4",
+        "pad-number": [
+          "14"
+        ]
+      },
+      "SPI1_SCK": {
+        "actual": "SPI1_SCK",
+        "pad-number": [
+          "15",
+          "39"
+        ]
+      },
+      "ADC12_IN5": {
+        "actual": "ADC12_IN5",
+        "pad-number": [
+          "15"
+        ]
+      },
+      "SPI1_MISO": {
+        "actual": "SPI1_MISO",
+        "pad-number": [
+          "16",
+          "40"
+        ]
+      },
+      "ADC12_IN6": {
+        "actual": "ADC12_IN6",
+        "pad-number": [
+          "16"
+        ]
+      },
+      "TMR3_CH1": {
+        "actual": "TMR3_CH1",
+        "pad-number": [
+          "16",
+          "40"
+        ]
+      },
+      "TMR1_BKIN": {
+        "actual": "TMR1_BKIN",
+        "pad-number": [
+          "16",
+          "25"
+        ]
+      },
+      "SPI1_MOSI": {
+        "actual": "SPI1_MOSI",
+        "pad-number": [
+          "17",
+          "41"
+        ]
+      },
+      "ADC12_IN7": {
+        "actual": "ADC12_IN7",
+        "pad-number": [
+          "17"
+        ]
+      },
+      "TMR3_CH2": {
+        "actual": "TMR3_CH2",
+        "pad-number": [
+          "17",
+          "41"
+        ]
+      },
+      "TMR1_CH1N": {
+        "actual": "TMR1_CH1N",
+        "pad-number": [
+          "17",
+          "26"
+        ]
+      },
+      "ADC12_IN8": {
+        "actual": "ADC12_IN8",
+        "pad-number": [
+          "18"
+        ]
+      },
+      "TMR3_CH3": {
+        "actual": "TMR3_CH3",
+        "pad-number": [
+          "18"
+        ]
+      },
+      "TMR1_CH2N": {
+        "actual": "TMR1_CH2N",
+        "pad-number": [
+          "18",
+          "27"
+        ]
+      },
+      "ADC12_IN9": {
+        "actual": "ADC12_IN9",
+        "pad-number": [
+          "19"
+        ]
+      },
+      "TMR3_CH4": {
+        "actual": "TMR3_CH4",
+        "pad-number": [
+          "19"
+        ]
+      },
+      "TMR1_CH3N": {
+        "actual": "TMR1_CH3N",
+        "pad-number": [
+          "19",
+          "28"
+        ]
+      },
+      "I2C2_SCL": {
+        "actual": "I2C2_SCL",
+        "pad-number": [
+          "21"
+        ]
+      },
+      "I2C4_SCL": {
+        "actual": "I2C4_SCL",
+        "pad-number": [
+          "21"
+        ]
+      },
+      "USART3_TX": {
+        "actual": "USART3_TX",
+        "pad-number": [
+          "21"
+        ]
+      },
+      "I2C2_SDA": {
+        "actual": "I2C2_SDA",
+        "pad-number": [
+          "22"
+        ]
+      },
+      "I2C4_SDA": {
+        "actual": "I2C4_SDA",
+        "pad-number": [
+          "22"
+        ]
+      },
+      "USART3_RX": {
+        "actual": "USART3_RX",
+        "pad-number": [
+          "22"
+        ]
+      },
+      "SPI2_CS": {
+        "actual": "SPI2_NSS",
+        "pad-number": [
+          "25"
+        ]
+      },
+      "I2C2_SMBA": {
+        "actual": "I2C2_SMBAI",
+        "pad-number": [
+          "25"
+        ]
+      },
+      "USART3_CK": {
+        "actual": "USART3_CK",
+        "pad-number": [
+          "25"
+        ]
+      },
+      "SPI2_SCK": {
+        "actual": "SPI2_SCK",
+        "pad-number": [
+          "26"
+        ]
+      },
+      "USART3_CTS": {
+        "actual": "USART3_CTS",
+        "pad-number": [
+          "26"
+        ]
+      },
+      "SPI2_MISO": {
+        "actual": "SPI2_MISO",
+        "pad-number": [
+          "27"
+        ]
+      },
+      "USART3_RTS": {
+        "actual": "USART3_RTS",
+        "pad-number": [
+          "27"
+        ]
+      },
+      "SPI2_MOSI": {
+        "actual": "SPI2_MOSI",
+        "pad-number": [
+          "28"
+        ]
+      },
+      "USART1_CK": {
+        "actual": "USART1_CK",
+        "pad-number": [
+          "29"
+        ]
+      },
+      "TMR1_CH1": {
+        "actual": "TMR1_CH1",
+        "pad-number": [
+          "29"
+        ]
+      },
+      "MCO": {
+        "actual": "MCO",
+        "pad-number": [
+          "29"
+        ]
+      },
+      "USART1_TX": {
+        "actual": "USART1_TX",
+        "pad-number": [
+          "30",
+          "42"
+        ]
+      },
+      "TMR1_CH2": {
+        "actual": "TMR1_CH2",
+        "pad-number": [
+          "30"
+        ]
+      },
+      "USART1_RX": {
+        "actual": "USART1_RX",
+        "pad-number": [
+          "31",
+          "43"
+        ]
+      },
+      "TMR1_CH3": {
+        "actual": "TMR1_CH3",
+        "pad-number": [
+          "31"
+        ]
+      },
+      "USART1_CTS": {
+        "actual": "USART1_CTS",
+        "pad-number": [
+          "32"
+        ]
+      },
+      "USBD1DM": {
+        "pad-number": [
+          "32"
+        ]
+      },
+      "USBD2DM": {
+        "pad-number": [
+          "32"
+        ]
+      },
+      "CAN_RX": {
+        "actual": "CAN_RX",
+        "pad-number": [
+          "32",
+          "45"
+        ]
+      },
+      "TMR1_CH4": {
+        "actual": "TMR1_CH4",
+        "pad-number": [
+          "32"
+        ]
+      },
+      "USART1_RTS": {
+        "actual": "USART1_RTS",
+        "pad-number": [
+          "33"
+        ]
+      },
+      "USBD1DP": {
+        "pad-number": [
+          "33"
+        ]
+      },
+      "USBD2DP": {
+        "pad-number": [
+          "33"
+        ]
+      },
+      "CAN_TX": {
+        "actual": "CAN_TX",
+        "pad-number": [
+          "33",
+          "46"
+        ]
+      },
+      "TMR1_ETR": {
+        "actual": "TMR1_ETR",
+        "pad-number": [
+          "33"
+        ]
+      },
+      "JTMS": {
+        "actual": "JTMS",
+        "pad-number": [
+          "34"
+        ]
+      },
+      "SWDIO": {
+        "actual": "SWDIO",
+        "pad-number": [
+          "34"
+        ]
+      },
+      "PA13": {
+        "pad-number": [
+          "34"
+        ]
+      },
+      "JTCK": {
+        "actual": "JTCK",
+        "pad-number": [
+          "37"
+        ]
+      },
+      "SWCLK": {
+        "actual": "SWCLK",
+        "pad-number": [
+          "37"
+        ]
+      },
+      "PA14": {
+        "pad-number": [
+          "37"
+        ]
+      },
+      "JTDI": {
+        "actual": "JTDI",
+        "pad-number": [
+          "38"
+        ]
+      },
+      "PA15": {
+        "pad-number": [
+          "38"
+        ]
+      },
+      "JTDO": {
+        "actual": "JTDO",
+        "pad-number": [
+          "39"
+        ]
+      },
+      "PB3": {
+        "pad-number": [
+          "39"
+        ]
+      },
+      "TRACE_SWO": {
+        "actual": "TRACESWO",
+        "pad-number": [
+          "39"
+        ]
+      },
+      "NJTRST": {
+        "actual": "NJTRST",
+        "pad-number": [
+          "40"
+        ]
+      },
+      "PB4": {
+        "pad-number": [
+          "40"
+        ]
+      },
+      "I2C1_SMBA": {
+        "actual": "I2C1_SMBAI",
+        "pad-number": [
+          "41"
+        ]
+      },
+      "I2C1_SCL": {
+        "actual": "I2C1_SCL",
+        "pad-number": [
+          "42",
+          "45"
+        ]
+      },
+      "I2C3_SCL": {
+        "actual": "I2C3_SCL",
+        "pad-number": [
+          "42",
+          "45"
+        ]
+      },
+      "TMR4_CH1": {
+        "actual": "TMR4_CH1",
+        "pad-number": [
+          "42"
+        ]
+      },
+      "I2C1_SDA": {
+        "actual": "I2C1_SDA",
+        "pad-number": [
+          "43",
+          "46"
+        ]
+      },
+      "I2C3_SDA": {
+        "actual": "I2C3_SDA",
+        "pad-number": [
+          "43",
+          "46"
+        ]
+      },
+      "TMR4_CH2": {
+        "actual": "TMR4_CH2",
+        "pad-number": [
+          "43"
+        ]
+      },
+      "TMR4_CH3": {
+        "actual": "TMR4_CH3",
+        "pad-number": [
+          "45"
+        ]
+      },
+      "TMR4_CH4": {
+        "actual": "TMR4_CH4",
+        "pad-number": [
+          "46"
+        ]
+      }
+    }
+  }
+}

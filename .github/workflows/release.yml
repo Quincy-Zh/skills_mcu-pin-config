@@ -29,8 +29,10 @@ jobs:
         run: |
           mkdir -p release
           cp SKILL.md release/
+          cp -r references release/
           cp -r data release/
           cp -r scripts release/
+          rm -rf release/scripts/__pycache__ release/scripts/.vscode
           cd release
           zip -r ../mcu-pin-config-${{ github.event.inputs.tag }}.zip .
 

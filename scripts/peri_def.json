@@ -6,7 +6,36 @@
     ]
   },
   "DMC": {
-    "default": [
+    "8-bit, 2-bank": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "BA",
+      "CAS",
+      "CKE",
+      "CLK",
+      "CS",
+      "DQ0",
+      "DQ1",
+      "DQ2",
+      "DQ3",
+      "DQ4",
+      "DQ5",
+      "DQ6",
+      "DQ7",
+      "LDQM",
+      "RAS",
+      "WE"
+    ],
+    "8-bit, 4-bank": [
       "A0",
       "A1",
       "A2",
@@ -25,7 +54,78 @@
       "BA1",
       "CAS",
       "CKE",
-      "CLK/CK",
+      "CLK",
+      "CS",
+      "DQ0",
+      "DQ1",
+      "DQ2",
+      "DQ3",
+      "DQ4",
+      "DQ5",
+      "DQ6",
+      "DQ7",
+      "LDQM",
+      "RAS",
+      "WE"
+    ],
+    "16-bit, 4-bank": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "BA0",
+      "BA1",
+      "CAS",
+      "CKE",
+      "CLK",
+      "CS",
+      "DQ0",
+      "DQ1",
+      "DQ2",
+      "DQ3",
+      "DQ4",
+      "DQ5",
+      "DQ6",
+      "DQ7",
+      "DQ8",
+      "DQ9",
+      "DQ10",
+      "DQ11",
+      "DQ12",
+      "DQ13",
+      "DQ14",
+      "DQ15",
+      "LDQM",
+      "RAS",
+      "UDQM",
+      "WE"
+    ],
+    "16-bit, 2-bank": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "BA",
+      "CAS",
+      "CKE",
+      "CLK",
       "CS",
       "DQ0",
       "DQ1",
@@ -103,13 +203,38 @@
     ],
     "SMBus": [
       "SCL",
-      "SDA",
-      "SMBA"
+      "SDA"
     ],
     "SMBus with alarm": [
       "SCL",
       "SDA",
       "SMBA"
+    ]
+  },
+  "I2S": {
+    "default": [
+      "CK",
+      "WS",
+      "SD"
+    ],
+    "with MCK": [
+      "CK",
+      "WS",
+      "SD",
+      "MCK"
+    ],
+    "full-duplex": [
+      "CK",
+      "WS",
+      "SD",
+      "ext_SD"
+    ],
+    "full-duplex, with MCK": [
+      "CK",
+      "WS",
+      "SD",
+      "ext_SD",
+      "MCK"
     ]
   },
   "JTAG": {
@@ -124,25 +249,16 @@
       "JTCK",
       "JTDI",
       "JTDO",
-      "JTMS",
-      "NJTRST"
-    ]
-  },
-  "SWD": {
-    "default": [
-      "SWDIO",
-      "SWCLK"
-    ],
-    "with SWO": [
-      "SWDIO",
-      "SWCLK",
-      "SWO"
+      "JTMS"
     ]
   },
   "MCO": {
     "default": [
       "MCO",
       "MCO2"
+    ],
+    "single": [
+      "MCO"
     ]
   },
   "OTG-FS": {
@@ -155,6 +271,32 @@
       "DP",
       "ID",
       "SOF"
+    ]
+  },
+  "OTG-HS": {
+    "default": [
+      "DM",
+      "DP"
+    ],
+    "full": [
+      "DM",
+      "DP",
+      "ID",
+      "SOF"
+    ],
+    "ULPI": [
+      "ULPI_CK",
+      "ULPI_D0",
+      "ULPI_D1",
+      "ULPI_D2",
+      "ULPI_D3",
+      "ULPI_D4",
+      "ULPI_D5",
+      "ULPI_D6",
+      "ULPI_D7",
+      "ULPI_DIR",
+      "ULPI_NXT",
+      "ULPI_STP"
     ]
   },
   "QSPI": {
@@ -216,7 +358,158 @@
     ]
   },
   "SMC": {
-    "default": [
+    "LCD, 8080 8-bit": [
+      "A16",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "NE1",
+      "NOE",
+      "NWE"
+    ],
+    "LCD, 8080 16-bit": [
+      "A16",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "NE1",
+      "NOE",
+      "NWE"
+    ],
+    "NAND, 8-bit": [
+      "ALE",
+      "CLE",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "NCE2",
+      "NOE",
+      "NWAIT",
+      "NWE"
+    ],
+    "NAND, 16-bit": [
+      "ALE",
+      "CLE",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "NCE2",
+      "NOE",
+      "NWAIT",
+      "NWE"
+    ],
+    "NOR/PSRAM, muxed 16-bit": [
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "NBL0",
+      "NBL1",
+      "NE1",
+      "NL",
+      "NOE",
+      "NWE"
+    ],
+    "SRAM, 16-bit": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "NBL0",
+      "NBL1",
+      "NE1",
+      "NOE",
+      "NWE"
+    ],
+    "NOR, 16-bit full": [
       "A0",
       "A1",
       "A2",
@@ -243,9 +536,6 @@
       "A23",
       "A24",
       "A25",
-      "ALE",
-      "CD",
-      "CLE",
       "CLK",
       "D0",
       "D1",
@@ -263,23 +553,11 @@
       "D13",
       "D14",
       "D15",
-      "INT2",
-      "INT3",
-      "INTR",
       "NBL0",
       "NBL1",
-      "NCE2",
-      "NCE3",
-      "NCE4",
       "NE1",
-      "NE2",
-      "NE3",
-      "NE4",
-      "NIORD",
-      "NIOWR",
       "NL",
       "NOE",
-      "NREG",
       "NWAIT",
       "NWE"
     ]
@@ -297,28 +575,120 @@
       "SCK"
     ],
     "DO only": [
-      "MISO",
       "MOSI",
       "SCK"
     ],
     "DO only, with NSS": [
-      "MISO",
       "MOSI",
       "NSS",
       "SCK"
     ]
   },
-  "TMR": {
+  "SWD": {
     "default": [
-      "BKIN",
+      "SWDIO",
+      "SWCLK"
+    ],
+    "with SWO": [
+      "SWDIO",
+      "SWCLK",
+      "SWO"
+    ]
+  },
+  "TMR": {
+    "timer only": [],
+    "1ch": [
+      "CH1"
+    ],
+    "2ch": [
+      "CH1",
+      "CH2"
+    ],
+    "3ch": [
+      "CH1",
+      "CH2",
+      "CH3"
+    ],
+    "4ch": [
+      "CH1",
+      "CH2",
+      "CH3",
+      "CH4"
+    ],
+    "capture": [
+      "CAP"
+    ],
+    "encoder": [
+      "CH1",
+      "CH2"
+    ],
+    "counter": [
+      "ETR"
+    ],
+    "one-pulse": [
+      "CH1",
+      "ETR"
+    ],
+    "hall": [
+      "CH1",
+      "CH2",
+      "CH3"
+    ],
+    "comp 1ch": [
+      "CH1",
+      "CH1N"
+    ],
+    "comp 2ch": [
+      "CH1",
+      "CH1N",
+      "CH2",
+      "CH2N"
+    ],
+    "comp 3ch": [
+      "CH1",
+      "CH1N",
+      "CH2",
+      "CH2N",
+      "CH3",
+      "CH3N"
+    ],
+    "comp 4ch": [
       "CH1",
       "CH1N",
       "CH2",
       "CH2N",
       "CH3",
       "CH3N",
-      "CH4",
-      "ETR"
+      "CH4"
+    ],
+    "1ch + BKIN": [
+      "BKIN",
+      "CH1"
+    ],
+    "comp 1ch + BKIN": [
+      "BKIN",
+      "CH1",
+      "CH1N"
+    ],
+    "2ch + BKIN": [
+      "BKIN",
+      "CH1",
+      "CH2"
+    ],
+    "3ch + BKIN": [
+      "BKIN",
+      "CH1",
+      "CH2",
+      "CH3"
+    ],
+    "comp 3ch + BKIN": [
+      "BKIN",
+      "CH1",
+      "CH1N",
+      "CH2",
+      "CH2N",
+      "CH3",
+      "CH3N"
     ]
   },
   "TRACE": {
@@ -347,19 +717,29 @@
       "RTS",
       "RX",
       "TX"
+    ],
+    "sync": [
+      "CK",
+      "RX",
+      "TX"
+    ],
+    "sync, hw flow-ctrl": [
+      "CK",
+      "CTS",
+      "RTS",
+      "RX",
+      "TX"
     ]
   },
-  "I2S":{
+  "USBD": {
     "default": [
-      "CK",
-      "WS",
-      "SD"
+      "DM",
+      "DP"
     ],
-    "full-duplex": [
-      "CK",
-      "WS",
-      "SD",
-      "ext_SD"
+    "with NOE": [
+      "DM",
+      "DP",
+      "NOE"
     ]
   }
 }

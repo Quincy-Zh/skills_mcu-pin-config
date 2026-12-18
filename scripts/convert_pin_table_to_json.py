@@ -2,42 +2,37 @@
 # Copyright (c) 2026 Quincy.W
 # SPDX-License-Identifier: MIT
 
-"""把 Excel 引脚表转换为 JSON 格式文件
+"""将 Excel (.xlsx/.xlsm) MCU 引脚复用表转换为 find_pins.py 可用的 JSON 格式。
 
-将包含引脚复用信息的 Excel 文件转换为机器可读的 JSON 格式，
-用于后续外设引脚分配方案的搜索和验证。
+工作簿要求：
+    - 仅支持 .xlsx / .xlsm 格式（依赖第三方库 openpyxl）；不支持旧版二进制 .xls 或 .csv
+    - 工作表名须包含 "_OK"（不区分大小写，表示已审核通过）；其余工作表自动跳过
+    - 每张通过审核的工作表输出一份独立 JSON，文件名去除 "_OK" 后缀（同前缀多版本不会互相覆盖）
 
-支持的 Excel 文件格式：
-    - 工作表名需包含 "_OK"（表示已审核通过）
-    - 支持.xls和.xlsx格式
-    - 每张工作表生成独立JSON文件
+工作表列结构要求：
+    - 名称列（列名含 "名称" 或 "NAME"）
+    - 类型列（列名含 "类型" 或 "TYPE"；以 "I/O" 开头如 "I/O"、"I/O (FT)" 均纳入外设复用）
+    - 功能列（列名含 "功能"、"FUNCTION" 或 "REMAP"）
+    - 封装列（列名以 BGA/LQFP/QFN/SOP/TFBGA/TSSOP/UFBGA/WLCSP 开头，可多列）
 
-Excel 文件结构要求：
-    - 至少包含 "名称"、"类型" 和 "复用功能" 列
-    - 需包含一个封装类型列（以 BGA/LQFP/QFN 等开头）
-    - 信号复用功能格式：外设名称 + 序号 + 信号名（如 SPI1_TX）
-
-输出 JSON 结构示例：
-    {
-        "LQFP48": {
-            "pin_map": {"1": "VBAT", "2": "RST", ...},
-            "peripheral_table": {
-                "USART1_TX": [{"pad-number": [42], "actual": "PA10"}]
-            }
-        }
-    }
-
-Usage: python convert_pin_table_to_json.py --dest output --filepath pins.xlsx
+用法：
+    python -X utf8 convert_pin_table_to_json.py --dest <输出目录> <xlsx文件路径>
 """
+
+from __future__ import annotations
 
 import argparse
 import csv
 import json
 import os
+import re
 import sys
 import tempfile
 
-from openpyxl import load_workbook
+# 确保从任意工作目录运行都能导入同目录模块
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
 
 from normalization_signal import normalization
 
@@ -54,45 +49,52 @@ PACKAGE_NAME_PREFIX = (
 )
 
 
+def _clean_text(val: object) -> str:
+    if val is None:
+        return ""
+    return re.sub(r"\s+", " ", str(val)).strip()
+
+
+def _is_io_pin(pin_type: str) -> bool:
+    t = pin_type.strip().upper()
+    return t == "I/O" or t.startswith("I/O ") or t.startswith("I/O(")
+
+
+def _sheet_to_basename(sheet_name: str, used_names: set[str]) -> str:
+    """将审核通过的 sheet 名映射为唯一 JSON 基名，避免同前缀多版本静默覆盖。"""
+    # 去掉尾部的 _OK（保留版本等区分标识，如 TESTMCU_V1_OK -> TESTMCU_V1）
+    stem = re.sub(r"_OK$", "", sheet_name.strip(), flags=re.IGNORECASE)
+    if not stem:
+        stem = sheet_name.strip()
+    # 清理非法文件名字符
+    stem = re.sub(r'[<>:"/\\|?*]+', "_", stem)
+    candidate = stem
+    idx = 2
+    while candidate.lower() in used_names:
+        candidate = f"{stem}_{idx}"
+        idx += 1
+    used_names.add(candidate.lower())
+    return f"{candidate}.json"
+
+
 def build_pin_table(
-    csv_path,
+    csv_path: str,
     pin_name_columon_title: str | None = None,
     pin_type_columon_title: str | None = None,
-    delimiter=",",
-    encoding="utf-8-sig",
-):
-    """解析结果，返回格式：
-    {
-        "LQFP48": {
-            "pin_map": {
-                "1": "VBAT",
-                ...
-            },
-            "peripheral_table": {
-                "CAN2_RX": [
-                    "25",
-                    "41"
-                ],
-                "CAN2_TX": [
-                    "26",
-                    "42"
-                ]
-                ...
-            },
-        }
-    }
-    """
-    col_name_func = []  # '功能' 列
-    col_name_package = []  # '封装' 列
+    delimiter: str = ",",
+    encoding: str = "utf-8-sig",
+) -> dict:
+    """解析临时 CSV 为 {package: {pin_map: ..., peripheral_table: ...}}。"""
+    col_name_func: list[str] = []
+    col_name_package: list[str] = []
+    spec: dict = {}
 
-    spec = {}
     with open(csv_path, encoding=encoding) as f:
         reader = csv.DictReader(f, delimiter=delimiter)
-
         if reader.fieldnames is None:
-            return
+            raise ValueError("工作表为空，缺少表头行")
 
-        fieldnames = [x for x in reader.fieldnames if x]
+        fieldnames = [x for x in reader.fieldnames if x and x.strip()]
 
         if pin_name_columon_title is None:
             for name in fieldnames:
@@ -108,48 +110,64 @@ def build_pin_table(
                     fieldnames.remove(name)
                     break
 
-        # '功能' 列
+        if not pin_name_columon_title or not pin_type_columon_title:
+            raise ValueError(
+                '缺少必要表头列：必须同时包含 "名称/NAME" 列和 "类型/TYPE" 列'
+            )
+
         for name in fieldnames:
-            if "功能" in name or "FUNCTION" in name.upper() or "REMAP" in name.upper():
+            nu = name.upper()
+            if "功能" in name or "FUNCTION" in nu or "REMAP" in nu:
                 col_name_func.append(name)
-                
-        # '封装' 列
+
         for name in fieldnames:
             name_ = name.strip()
-
             for p in PACKAGE_NAME_PREFIX:
-                if name_.startswith(p):
+                if name_.upper().startswith(p):
                     col_name_package.append(name)
-                    spec[name] = {
+                    spec[name_] = {
                         "pin_map": {},
                         "peripheral_table": {},
                     }
                     break
 
-        if 'Structure' in fieldnames:
-            fieldnames.remove('Structure')
+        if not col_name_package:
+            raise ValueError(
+                f"未找到封装列（列名需以 {', '.join(PACKAGE_NAME_PREFIX)} 开头）"
+            )
+        if not col_name_func:
+            raise ValueError('未找到功能列（列名需含 "功能"/"FUNCTION"/"REMAP"）')
 
-        # 移除已经决定采用的列名称
+        if "Structure" in fieldnames:
+            fieldnames.remove("Structure")
+
         for name in col_name_func + col_name_package:
-            fieldnames.remove(name)
+            if name in fieldnames:
+                fieldnames.remove(name)
 
         if fieldnames:
-            print(f"! Unprocessed: {','.join(fieldnames)}")
+            print(f"! 未处理列: {','.join(fieldnames)}")
 
         for row in reader:
-            pin_name = row[pin_name_columon_title]
-            pin_type = row[pin_type_columon_title]
-            func_text = ",".join([row[c] for c in col_name_func])
-            functions = [f for f in func_text.split(",") if f != "-" and f != ""]
+            pin_name = _clean_text(row.get(pin_name_columon_title))
+            pin_type = _clean_text(row.get(pin_type_columon_title))
+            func_parts = [_clean_text(row.get(c)) for c in col_name_func]
+            func_text = ",".join(p for p in func_parts if p)
+            functions = [
+                _clean_text(item)
+                for item in func_text.split(",")
+                if _clean_text(item) not in ("", "-")
+            ]
 
-            for package in col_name_package:
-                pin_num = row[package].strip()
-                if pin_num == "-" or pin_num == "":
+            for package_col in col_name_package:
+                pkg_key = package_col.strip()
+                pin_num = _clean_text(row.get(package_col))
+                if not pin_num or pin_num == "-":
                     continue
 
-                spec[package]["pin_map"][pin_num] = pin_name
+                spec[pkg_key]["pin_map"][pin_num] = pin_name
 
-                if pin_type != "I/O":
+                if not _is_io_pin(pin_type):
                     continue
 
                 for func in functions:
@@ -163,89 +181,121 @@ def build_pin_table(
                         pin_func = func
                     else:
                         peri_name, peri_index, signal_name = res
-
-                        pin_func = f"{peri_name}{peri_index}_{signal_name}"
+                        if signal_name == peri_name and not peri_index:
+                            pin_func = peri_name
+                        else:
+                            pin_func = f"{peri_name}{peri_index}_{signal_name}"
                         actual_name = func
 
-                    if pin_func in spec[package]["peripheral_table"]:
-                        spec[package]["peripheral_table"][pin_func]["pad-number"] += [
-                            pin_num
-                        ]
+                    ptable = spec[pkg_key]["peripheral_table"]
+                    if pin_func in ptable:
+                        # pad-number 保序去重，避免重复引脚污染
+                        if pin_num not in ptable[pin_func]["pad-number"]:
+                            ptable[pin_func]["pad-number"].append(pin_num)
                     else:
-                        obj = {}
+                        obj: dict = {}
                         if actual_name:
                             obj["actual"] = actual_name
-
                         obj["pad-number"] = [pin_num]
-
-                        spec[package]["peripheral_table"][pin_func] = obj
-                    # end-if
-                # end-for
-            # end-for
-        # end-for
-    # end-with
+                        ptable[pin_func] = obj
 
     return spec
 
 
-def main():
-    parse = argparse.ArgumentParser()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="convert_pin_table_to_json.py",
+        description="将 Excel (.xlsx/.xlsm) 引脚表转换为 JSON 格式",
+    )
+    parser.add_argument("--dest", required=True, help="JSON 输出目录路径")
+    parser.add_argument("filepath", help="Excel (.xlsx/.xlsm) 文件路径")
+    args = parser.parse_args(argv)
 
-    parse.add_argument("--dest", required=True, help="输出文件路径")
-    parse.add_argument("filepath", help="Excel 文件路径")
-
-    args = parse.parse_args(sys.argv[1:])
-
-    if not os.path.exists(args.dest):
-        print(f'输出文件路径: "{args.dest}" 不存在, 现在创建 ...')
-        os.makedirs(args.dest, exist_ok=True)
-    elif os.path.isfile(args.dest):
-        print(f'输出文件路径: "{args.dest}" 不是一个目录，请重新指定')
-        sys.exit(1)
-
+    # 先校验输入文件与格式，再创建目标目录（避免失败时留下空目录）
     if not os.path.isfile(args.filepath):
-        print(f'文件: "{args.filepath}" 不存在')
-        sys.exit(1)
+        print(f'错误: 输入文件 "{args.filepath}" 不存在', file=sys.stderr)
+        return 2
 
     _, ext_ = os.path.splitext(args.filepath)
-    if ext_ not in (".xls", ".xlsx"):
-        print(f'不支持的文件格式: "{ext_}"')
-        sys.exit(1)
+    ext_low = ext_.lower()
+    if ext_low not in (".xlsx", ".xlsm"):
+        hint = (
+            "（旧版二进制 .xls 不受 openpyxl 支持，请先用 Excel/LibreOffice 另存为 .xlsx）"
+            if ext_low == ".xls"
+            else "（仅支持 .xlsx / .xlsm 格式）"
+        )
+        print(f'错误: 不支持的文件格式 "{ext_ or "(无扩展名)"}" {hint}', file=sys.stderr)
+        return 2
 
-    wb = load_workbook(args.filepath)
+    if os.path.isfile(args.dest):
+        print(f'错误: 输出路径 "{args.dest}" 是文件而非目录，请重新指定', file=sys.stderr)
+        return 2
 
-    with tempfile.TemporaryDirectory(prefix="mcu-pin-config") as temp_dir:
+    try:
+        from openpyxl import load_workbook
+        from openpyxl.utils.exceptions import InvalidFileException
+    except ImportError:
+        print(
+            "错误: 缺少第三方依赖 openpyxl，请先执行 `pip install openpyxl`。",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        wb = load_workbook(args.filepath, data_only=True)
+    except (InvalidFileException, OSError, Exception) as exc:
+        print(f'错误: 无法加载 Excel 文件 "{args.filepath}": {exc}', file=sys.stderr)
+        return 2
+
+    if not os.path.exists(args.dest):
+        print(f'输出目录 "{args.dest}" 不存在，已自动创建')
+        os.makedirs(args.dest, exist_ok=True)
+
+    used_names: set[str] = set()
+    exported_count = 0
+
+    with tempfile.TemporaryDirectory(prefix="mcu-pin-config-") as temp_dir:
         for sheet_name in wb.sheetnames:
-
-            if "SUMMARY" in sheet_name.upper() or "INDEX" in sheet_name.upper():
+            su = sheet_name.upper()
+            if "SUMMARY" in su or "INDEX" in su:
                 continue
 
-            if "_OK" not in sheet_name.upper():
-                print(f"未审核的 sheet: {sheet_name}，跳过")
+            if "_OK" not in su:
+                print(f"未审核的 sheet: {sheet_name}，已跳过")
                 continue
 
-            # 剔除版本信息及 "_OK" 字符
-            items = sheet_name.split("_", maxsplit=1)
-            file_basename = f"{items[0]}.json"
-            
+            file_basename = _sheet_to_basename(sheet_name, used_names)
             tmp_filename = os.path.join(temp_dir, file_basename)
-
             sheet = wb[sheet_name]
 
-            with open(tmp_filename, "w", newline="", encoding="utf-8-sig") as file:
-                writer = csv.writer(file)
+            with open(tmp_filename, "w", newline="", encoding="utf-8-sig") as f:
+                writer = csv.writer(f)
                 for row in sheet.iter_rows(values_only=True):
-                    writer.writerow(row)
+                    writer.writerow(["" if c is None else c for c in row])
 
-            json_object = build_pin_table(tmp_filename)
+            try:
+                json_object = build_pin_table(tmp_filename)
+            except ValueError as exc:
+                print(f'错误: sheet "{sheet_name}" 解析失败: {exc}', file=sys.stderr)
+                return 2
 
-            outut_filepath = os.path.join(args.dest, file_basename)
-            with open(outut_filepath, "w", encoding="utf-8") as f:
+            output_filepath = os.path.join(args.dest, file_basename)
+            if os.path.exists(output_filepath):
+                print(f"提示: 覆盖已有输出文件 {output_filepath}")
+            with open(output_filepath, "w", encoding="utf-8") as f:
                 json.dump(json_object, f, indent=2, ensure_ascii=False)
-                print(f"文件已经输出：{outut_filepath}")
-        # end-for
-    # END
+            print(f"文件已输出: {output_filepath}")
+            exported_count += 1
+
+    if exported_count == 0:
+        print(
+            '错误: 工作簿中没有包含 "_OK" 后缀的已审核工作表，未生成任何 JSON 文件。',
+            file=sys.stderr,
+        )
+        return 1
+
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,17 +1,16 @@
-一个供 Agent 使用的 MCU 引脚分配 skill
+# mcu-pin-config
 
-初始化时可执行类似命令/脚本:
+MCU 外设引脚分配求解器与 Excel 引脚复用表转换工具。完整使用流程、参数说明与预置芯片速查请以 [`SKILL.md`](SKILL.md) 和 [`references/preset-chips.md`](references/preset-chips.md) 为准。
 
-```
-@echo off
+## 快速验证
 
-echo 创建/更新引脚信息
+```bash
+# 查看支持的外设与变种
+python -X utf8 scripts/find_pins.py list
 
-python .\scripts\convert_pin_table_to_json.py --dest .\data ".\data\Geehy MCU Pin Table.xlsx"
-```
+# 查看某芯片预置封装
+python -X utf8 scripts/find_pins.py packages --pin-table data/G32R501.json
 
-简单测试
-
-```
-python .\scripts\find_pins.py search --pin-table .\data\G32R501.json --package LQFP80 UART
+# 搜索引脚分配方案
+python -X utf8 scripts/find_pins.py search --pin-table data/G32R501.json --package LQFP80 UART
 ```

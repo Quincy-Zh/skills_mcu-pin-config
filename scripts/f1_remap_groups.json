@@ -1,0 +1,100 @@
+{
+  "CAN": {
+    "default": { "RX": "PA11", "TX": "PA12" },
+    "remap1":  { "RX": "PB8",  "TX": "PB9"  },
+    "remap2":  { "RX": "PD0",  "TX": "PD1"  }
+  },
+  "CAN1": {
+    "default": { "RX": "PA11", "TX": "PA12" },
+    "remap1":  { "RX": "PB8",  "TX": "PB9"  },
+    "remap2":  { "RX": "PD0",  "TX": "PD1"  }
+  },
+  "CAN2": {
+    "default": { "RX": "PB12", "TX": "PB13" },
+    "remap":   { "RX": "PB5",  "TX": "PB6"  }
+  },
+  "ETH": {
+    "default": {
+      "MII_RX_DV":   "PA7",
+      "RMII_CRS_DV": "PA7",
+      "MII_RXD0":    "PC4",
+      "RMII_RXD0":   "PC4",
+      "MII_RXD1":    "PC5",
+      "RMII_RXD1":   "PC5",
+      "MII_RXD2":    "PB0",
+      "MII_RXD3":    "PB1"
+    },
+    "remap": {
+      "MII_RX_DV":   "PD8",
+      "RMII_CRS_DV": "PD8",
+      "MII_RXD0":    "PD9",
+      "RMII_RXD0":   "PD9",
+      "MII_RXD1":    "PD10",
+      "RMII_RXD1":   "PD10",
+      "MII_RXD2":    "PD11",
+      "MII_RXD3":    "PD12"
+    }
+  },
+  "I2C1": {
+    "default": { "SCL": "PB6", "SDA": "PB7" },
+    "remap":   { "SCL": "PB8", "SDA": "PB9" }
+  },
+  "I2C3": {
+    "default": { "SCL": "PB6", "SDA": "PB7" },
+    "remap":   { "SCL": "PB8", "SDA": "PB9" }
+  },
+  "I2S3": {
+    "default": { "WS": "PA15", "CK": "PB3",  "SD": "PB5"  },
+    "remap":   { "WS": "PA4",  "CK": "PC10", "SD": "PC12" }
+  },
+  "SPI1": {
+    "default": { "NSS": "PA4",  "CS": "PA4",  "SCK": "PA5", "MISO": "PA6", "MOSI": "PA7" },
+    "remap":   { "NSS": "PA15", "CS": "PA15", "SCK": "PB3", "MISO": "PB4", "MOSI": "PB5" }
+  },
+  "SPI3": {
+    "default": { "NSS": "PA15", "CS": "PA15", "SCK": "PB3",  "MISO": "PB4",  "MOSI": "PB5"  },
+    "remap":   { "NSS": "PA4",  "CS": "PA4",  "SCK": "PC10", "MISO": "PC11", "MOSI": "PC12" }
+  },
+  "TMR1": {
+    "default": {
+      "ETR": "PA12", "CH1": "PA8",  "CH2": "PA9",  "CH3": "PA10", "CH4": "PA11",
+      "BKIN": "PB12", "CH1N": "PB13", "CH2N": "PB14", "CH3N": "PB15"
+    },
+    "partial": {
+      "ETR": "PA12", "CH1": "PA8",  "CH2": "PA9",  "CH3": "PA10", "CH4": "PA11",
+      "BKIN": "PA6",  "CH1N": "PA7",  "CH2N": "PB0",  "CH3N": "PB1"
+    },
+    "full": {
+      "ETR": "PE7",  "CH1": "PE9",  "CH2": "PE11", "CH3": "PE13", "CH4": "PE14",
+      "BKIN": "PE15", "CH1N": "PE8",  "CH2N": "PE10", "CH3N": "PE12"
+    }
+  },
+  "TMR2": {
+    "default":  { "CH1": "PA0",  "ETR": "PA0",  "CH1_ETR": "PA0",  "CH2": "PA1", "CH3": "PA2",  "CH4": "PA3"  },
+    "partial1": { "CH1": "PA15", "ETR": "PA15", "CH1_ETR": "PA15", "CH2": "PB3", "CH3": "PA2",  "CH4": "PA3"  },
+    "partial2": { "CH1": "PA0",  "ETR": "PA0",  "CH1_ETR": "PA0",  "CH2": "PA1", "CH3": "PB10", "CH4": "PB11" },
+    "full":     { "CH1": "PA15", "ETR": "PA15", "CH1_ETR": "PA15", "CH2": "PB3", "CH3": "PB10", "CH4": "PB11" }
+  },
+  "TMR3": {
+    "default": { "CH1": "PA6", "CH2": "PA7", "CH3": "PB0", "CH4": "PB1" },
+    "partial": { "CH1": "PB4", "CH2": "PB5", "CH3": "PB0", "CH4": "PB1" },
+    "full":    { "CH1": "PC6", "CH2": "PC7", "CH3": "PC8", "CH4": "PC9" }
+  },
+  "TMR4": {
+    "default": { "CH1": "PB6",  "CH2": "PB7",  "CH3": "PB8",  "CH4": "PB9"  },
+    "remap":   { "CH1": "PD12", "CH2": "PD13", "CH3": "PD14", "CH4": "PD15" }
+  },
+  "USART1": {
+    "default": { "TX": "PA9", "RX": "PA10" },
+    "remap":   { "TX": "PB6", "RX": "PB7"  }
+  },
+  "USART2": {
+    "default": { "CTS": "PA0", "RTS": "PA1", "TX": "PA2", "RX": "PA3", "CK": "PA4" },
+    "remap":   { "CTS": "PD3", "RTS": "PD4", "TX": "PD5", "RX": "PD6", "CK": "PD7" }
+  },
+  "USART3": {
+    "default": { "TX": "PB10", "RX": "PB11", "CK": "PB12", "CTS": "PB13", "RTS": "PB14" },
+    "partial": { "TX": "PC10", "RX": "PC11", "CK": "PC12", "CTS": "PB13", "RTS": "PB14" },
+    "full":    { "TX": "PD8",  "RX": "PD9",  "CK": "PD10", "CTS": "PD11", "RTS": "PD12" }
+  }
+}
